@@ -69,7 +69,7 @@
     .nav-tabs {
       position: relative;
       z-index: 2;
-      display: flex;
+      display: none;
       gap: 0;
       list-style: none;
     }
@@ -404,9 +404,9 @@
       letter-spacing: .03em;
     }
 
-    /* ── NAV DROPDOWN (hidden by default) ── */
+    /* ── NAV DROPDOWN ── */
     .nav-dropdown {
-      display: none;
+      display: block;
       position: relative;
       z-index: 2;
     }
@@ -444,13 +444,7 @@
       .carousel-item { width: 150px; }
     }
 
-    /* Landscape / short-wide viewports: swap tabs → dropdown */
-    @media (orientation: landscape) and (max-height: 500px) {
-      .nav-tabs  { display: none; }
-      .nav-dropdown { display: block; }
-      .banner-bar { height: 48px; }
-      #page-about > main { min-height: calc(100vh - 48px); }
-    }
+
   </style>
 </head>
 <body>
@@ -634,8 +628,7 @@
         productImages.push({ src: p.image, label: p.name, page: 'collection' });
       });
 
-      /* Build carousel after both products and gallery have loaded */
-      checkCarouselReady();
+      buildProductCarousel();
     });
 
   /* ── LOAD GALLERY FROM GITHUB API ── */
@@ -693,27 +686,11 @@
 
   function handleGalleryLoaded(imagePaths) {
     renderGallery(imagePaths);
-    imagePaths.forEach(function (src, i) {
-      galleryImages.push({ src: src, label: 'Gallery', page: 'gallery' });
-    });
-    checkCarouselReady();
   }
 
-  var carouselParts = 0;
-  function checkCarouselReady() {
-    carouselParts++;
-    if (carouselParts >= 2) {
-      /* Interleave product and gallery images */
-      var merged = [];
-      var a = productImages, b = galleryImages;
-      var max = Math.max(a.length, b.length);
-      for (var i = 0; i < max; i++) {
-        if (i < a.length) merged.push(a[i]);
-        if (i < b.length) merged.push(b[i]);
-      }
-      carouselImages = merged;
-      buildCarousel();
-    }
+  function buildProductCarousel() {
+    carouselImages = productImages;
+    buildCarousel();
   }
 
   loadGalleryFromAPI()
