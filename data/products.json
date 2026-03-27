@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Puakenikeni Lei",
+    "price": 40,
+    "image": "images/products/puakenikeni.jpg"
+  },
+  {
+    "name": "Blue Jade Lei",
+    "price": 30,
+    "image": "images/products/blue-jade.jpg"
+  },
+  {
+    "name": "Lokelani Lei",
+    "price": 40,
+    "image": "images/products/lokelani.jpg"
+  },
+  {
+    "name": "Bleeding Heart Lei",
+    "price": 30,
+    "image": "images/products/bleeding-heart.jpg"
+  },
+  {
+    "name": "Pua Melia Lei",
+    "price": 40,
+    "image": "images/products/pua-melia.jpg"
+  },
+  {
+    "name": "Lei Twist",
+    "price": 30,
+    "image": "images/products/lei-twist.jpg"
+  }
+]

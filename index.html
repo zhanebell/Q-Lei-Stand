@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q's Lei Stand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #3d6b4f;
+      --green-light: #5a8c6a;
+      --cream: #fdf8f0;
+      --warm-white: #fff9f2;
+      --gold: #c9a84c;
+      --text: #2c2c2c;
+      --text-light: #555;
+      --border: #d9cfc0;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    /* ── HEADER BAR (banner + nav combined) ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      overflow: hidden;
+    }
+    .banner-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      height: 64px;
+    }
+    .banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.6);
+      z-index: 1;
+    }
+    .site-title {
+      position: relative;
+      z-index: 2;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: .02em;
+      text-shadow: 0 1px 6px rgba(0,0,0,.4);
+      white-space: nowrap;
+    }
+    .nav-tabs {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 0;
+      list-style: none;
+    }
+    .nav-tab {
+      padding: .55rem 1.2rem;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: 'Lato', sans-serif;
+      border-bottom: 3px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .nav-tab:hover { color: #fff; }
+    .nav-tab.active {
+      color: #fff;
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── PAGE SECTIONS ── */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    /* ── SECTION HEADINGS ── */
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--green);
+      margin: 2rem 0 .85rem;
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+    }
+    h2:first-child { margin-top: .5rem; }
+    h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      margin-left: .5rem;
+    }
+
+    /* ── LISTS ── */
+    ul.info-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+    ul.info-list li {
+      font-size: .95rem;
+      color: var(--text-light);
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.6;
+    }
+    ul.info-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--green-light);
+    }
+
+    /* ── NOTE ── */
+    .note {
+      font-size: .84rem;
+      color: var(--text-light);
+      font-style: italic;
+      margin-top: .65rem;
+    }
+
+    /* ── VENMO BUTTON ── */
+    .venmo-btn {
+      display: inline-block;
+      margin-top: .7rem;
+      padding: .7rem 1.6rem;
+      background: #008CFF;
+      color: #fff;
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      cursor: pointer;
+    }
+    .venmo-btn:hover {
+      background: #006fcc;
+      transform: translateY(-1px);
+    }
+    .venmo-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .venmo-qr {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + .6rem);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.22);
+      padding: .5rem;
+      z-index: 50;
+    }
+    .venmo-qr img {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+    }
+    .venmo-qr::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 8px solid transparent;
+      border-top-color: #fff;
+    }
+    .venmo-wrap:hover .venmo-qr {
+      display: block;
+    }
+
+    /* ── PRODUCT GRID ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.4rem;
+      margin-top: 1.2rem;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.1);
+    }
+    .product-card .img-wrap {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #e8efe9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .product-card .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-card .card-body {
+      padding: .75rem 1rem .9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .card-name {
+      font-size: .93rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--green);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-grid {
+      columns: 3;
+      column-gap: .8rem;
+      padding-top: .5rem;
+    }
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: .8rem;
+      display: block;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 20px rgba(0,0,0,.15);
+    }
+    .gallery-loading {
+      text-align: center;
+      padding: 3rem 0;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.5);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ── ABOUT PAGE ── */
+    #page-about > main {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+    }
+    .about-content {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .about-content h2 {
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .about-content h2::after { display: none; }
+    .about-content p {
+      font-size: .97rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: .6rem;
+    }
+
+    /* ── CAROUSEL ── */
+    .carousel-wrap {
+      width: 100%;
+      overflow: hidden;
+      margin-top: 2rem;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+    .carousel-track {
+      display: flex;
+      gap: .8rem;
+      width: max-content;
+      animation: marquee var(--marquee-duration, 40s) linear infinite;
+    }
+    .carousel-track:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .carousel-item {
+      flex-shrink: 0;
+      width: clamp(180px, 22vw, 280px);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,.1);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      background: #e8efe9;
+    }
+    .carousel-item:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 20px rgba(0,0,0,.18);
+    }
+    .carousel-item img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-item .carousel-label {
+      padding: .35rem .5rem;
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: #fff;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green);
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      font-size: .82rem;
+      padding: 1rem;
+      letter-spacing: .03em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .gallery-grid { columns: 2; }
+      .banner-bar { height: 56px; padding: 0 1rem; }
+      .site-title { font-size: 1.05rem; }
+      .nav-tab { font-size: .72rem; padding: .5rem .7rem; }
+      #page-about > main { min-height: calc(100vh - 56px); }
+      .carousel-item { width: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER: banner image + nav tabs in one compact bar -->
+<div class="site-header">
+  <div class="banner-bar">
+    <img class="banner-bg" src="images/banner.png" alt="" />
+    <div class="banner-overlay"></div>
+    <span class="site-title">Q's Lei Stand</span>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-page="about">About</button>
+      <button class="nav-tab" data-page="collection">Collection</button>
+      <button class="nav-tab" data-page="info">Pricing &amp; Info</button>
+      <button class="nav-tab" data-page="gallery">Gallery</button>
+    </nav>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT PAGE ═══════════════ -->
+<div id="page-about" class="page-section active">
+<main>
+  <div class="about-content">
+    <h2>✿ Handmade Crochet Leis for Every Celebration</h2>
+    <p>Welcome to Q's Lei Stand where each lei is made with love and care.</p>
+    <p>My name is Qadence and I create handmade crochet yarn leis customized to match your school colors, style, and vision.</p>
+    <p>Perfect for graduation, birthdays, and special occasions. Mahalo for your support and kindness!</p>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="carousel-track"></div>
+  </div>
+</main>
+</div>
+
+<!-- ═══════════════ COLLECTION PAGE ═══════════════ -->
+<div id="page-collection" class="page-section">
+<main>
+  <h2>✿ Lei Collection</h2>
+  <p style="color:var(--text-light);margin-bottom:.5rem;">Each lei is handmade and fully customizable. Tap a lei to see more!</p>
+  <div id="product-grid" class="product-grid"></div>
+</main>
+</div>
+
+<!-- ═══════════════ PRICING & INFO PAGE ═══════════════ -->
+<div id="page-info" class="page-section">
+<main>
+
+  <h2>✿ Base Crochet Leis</h2>
+  <ul class="info-list">
+    <li>Starting at $30</li>
+    <li>Includes a handmade yarn lei customized with colors of your choice (additional $5 for 3+ colors)</li>
+  </ul>
+  <p class="note">** each lei is truly customizable, therefore final pricing will vary **</p>
+
+  <h2>✿ Add-On "Twist" Leis</h2>
+  <ul class="info-list">
+    <li>Add extra leis to create a fuller "twist" look</li>
+    <li>$10 per additional lei</li>
+  </ul>
+
+  <h2>✿ Order Timeline</h2>
+  <ul class="info-list">
+    <li>Orders must be placed at least 10 days in advance via text messages</li>
+    <li>Rush orders (3-day notice) = +$15</li>
+  </ul>
+  <p class="note">** late requests may be declined depending on availability **</p>
+
+  <h2>✿ Pick-Up</h2>
+  <ul class="info-list">
+    <li>Locations may vary based on schedule</li>
+    <li>No drop-offs</li>
+  </ul>
+
+  <h2>✿ Payment</h2>
+  <ul class="info-list">
+    <li>Venmo or exact change preferred</li>
+  </ul>
+  <div class="venmo-wrap">
+    <div class="venmo-qr"><img src="images/venmo.png" alt="Venmo QR Code"></div>
+    <a class="venmo-btn" href="https://venmo.com/code?user_id=3267502922530816704&amp;created=1774390265&amp;printed=true" target="_blank" rel="noopener noreferrer">Pay with Venmo</a>
+  </div>
+
+</main>
+</div>
+
+<!-- ═══════════════ GALLERY PAGE ═══════════════ -->
+<div id="page-gallery" class="page-section">
+<main>
+  <h2>✿ Gallery</h2>
+  <p style="color:var(--text-light);margin-bottom:1rem;">A look at some of the leis I've made. Each one is unique!</p>
+  <div id="gallery-grid" class="gallery-grid">
+    <p class="gallery-loading">Loading gallery&hellip;</p>
+  </div>
+</main>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="Close">&times;</button>
+  <img src="" alt="Gallery photo" />
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Q's Lei Stand &nbsp;&middot;&nbsp; Mahalo for your support!</p>
+</footer>
+
+<script>
+(function () {
+  /* ── helper: switch to a page by name ── */
+  function goToPage(pageName) {
+    var tabs = document.querySelectorAll('.nav-tab');
+    tabs.forEach(function (t) { t.classList.remove('active'); });
+    var target = document.querySelector('.nav-tab[data-page="' + pageName + '"]');
+    if (target) target.classList.add('active');
+    document.querySelectorAll('.page-section').forEach(function (s) { s.classList.remove('active'); });
+    document.getElementById('page-' + pageName).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── PAGE TAB SWITCHING ── */
+  var tabs = document.querySelectorAll('.nav-tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { goToPage(tab.dataset.page); });
+  });
+
+  /* ── CAROUSEL STATE ── */
+  var carouselImages = [];   /* { src, label, page } */
+
+  function buildCarousel() {
+    var track = document.getElementById('carousel-track');
+    track.innerHTML = '';
+    if (carouselImages.length === 0) return;
+
+    /* Duplicate the set so we can loop seamlessly */
+    var items = carouselImages.concat(carouselImages);
+
+    items.forEach(function (item) {
+      var card = document.createElement('div');
+      card.className = 'carousel-item';
+      card.innerHTML = '<img src="' + encodeURI(item.src) + '" alt="' + item.label + '" loading="lazy" />' +
+        '<div class="carousel-label">' + item.label + '</div>';
+      card.addEventListener('click', function () { goToPage(item.page); });
+      track.appendChild(card);
+    });
+
+    /* Set speed based on count: ~3s per image */
+    var duration = Math.max(carouselImages.length * 3, 15);
+    track.style.setProperty('--marquee-duration', duration + 's');
+  }
+
+  /* ── LOAD PRODUCTS FROM JSON ── */
+  var productImages = [];
+  fetch('data/products.json')
+    .then(function (r) { return r.json(); })
+    .then(function (products) {
+      var grid = document.getElementById('product-grid');
+      products.forEach(function (p) {
+        var card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML =
+          '<div class="img-wrap"><img src="' + encodeURI(p.image) + '" alt="' + p.name + '" loading="lazy" /></div>' +
+          '<div class="card-body"><span class="card-name">' + p.name + '</span><span class="card-price">$' + p.price + '</span></div>';
+        grid.appendChild(card);
+
+        productImages.push({ src: p.image, label: p.name, page: 'collection' });
+      });
+
+      /* Build carousel after both products and gallery have loaded */
+      checkCarouselReady();
+    });
+
+  /* ── LOAD GALLERY FROM GITHUB API ── */
+  var galleryImages = [];
+  var REPO = 'zhanebell/Q-Lei-Stand';
+  var GALLERY_PATH = 'images/gallery';
+  var API_URL = 'https://api.github.com/repos/' + REPO + '/contents/' + GALLERY_PATH;
+
+  function loadGalleryFromAPI() {
+    return fetch(API_URL)
+      .then(function (r) { return r.json(); })
+      .then(function (files) {
+        if (!Array.isArray(files)) throw new Error('Not an array');
+        return files
+          .filter(function (f) { return /\.(jpg|jpeg|png|gif|webp)$/i.test(f.name); })
+          .sort(function (a, b) { return a.name.localeCompare(b.name); })
+          .map(function (f) { return GALLERY_PATH + '/' + f.name; });
+      });
+  }
+
+  /* Fallback: try known gallery images if API fails (e.g. local dev, private repo) */
+  function loadGalleryFallback() {
+    var maxCheck = 50;
+    function check(idx) {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        img.onload = function () { resolve(GALLERY_PATH + '/gallery-' + idx + '.jpg'); };
+        img.onerror = function () { resolve(null); };
+        img.src = GALLERY_PATH + '/gallery-' + idx + '.jpg';
+      });
+    }
+    var promises = [];
+    for (var j = 1; j <= maxCheck; j++) { promises.push(check(j)); }
+    return Promise.all(promises).then(function (results) {
+      return results.filter(function (r) { return r !== null; });
+    });
+  }
+
+  function renderGallery(imagePaths) {
+    var grid = document.getElementById('gallery-grid');
+    grid.innerHTML = '';
+    if (imagePaths.length === 0) {
+      grid.innerHTML = '<p class="gallery-loading">No gallery photos yet.</p>';
+      return;
+    }
+    imagePaths.forEach(function (src) {
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Lei gallery photo';
+      img.loading = 'lazy';
+      img.addEventListener('click', function () { openLightbox(src); });
+      grid.appendChild(img);
+    });
+  }
+
+  function handleGalleryLoaded(imagePaths) {
+    renderGallery(imagePaths);
+    imagePaths.forEach(function (src, i) {
+      galleryImages.push({ src: src, label: 'Gallery', page: 'gallery' });
+    });
+    checkCarouselReady();
+  }
+
+  var carouselParts = 0;
+  function checkCarouselReady() {
+    carouselParts++;
+    if (carouselParts >= 2) {
+      /* Interleave product and gallery images */
+      var merged = [];
+      var a = productImages, b = galleryImages;
+      var max = Math.max(a.length, b.length);
+      for (var i = 0; i < max; i++) {
+        if (i < a.length) merged.push(a[i]);
+        if (i < b.length) merged.push(b[i]);
+      }
+      carouselImages = merged;
+      buildCarousel();
+    }
+  }
+
+  loadGalleryFromAPI()
+    .then(handleGalleryLoaded)
+    .catch(function () {
+      loadGalleryFallback().then(handleGalleryLoaded);
+    });
+
+  /* ── LIGHTBOX ── */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = lightbox.querySelector('img');
+
+  function openLightbox(src) {
+    lightboxImg.src = src;
+    lightbox.classList.add('open');
+  }
+  lightbox.addEventListener('click', function (e) {
+    if (e.target !== lightboxImg) {
+      lightbox.classList.remove('open');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
